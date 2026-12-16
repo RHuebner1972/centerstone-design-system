@@ -1,0 +1,167 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Lexend:wght@400;500;600&display=swap");
+
+/* Centerstone components. Framework-agnostic classes; every value is a token from tokens.css. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+}
+
+.cs-root, body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(.cs-root) :focus-visible,
+.cs-btn:focus-visible, .cs-input:focus-visible, .cs-textarea:focus-visible, .cs-chip:focus-visible, .cs-link:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-width);
+}
+
+.cs-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.cs-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.cs-link:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Button ---------- */
+.cs-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--control-height); padding: 0 var(--space-5);
+  border: 1px solid transparent; border-radius: var(--radius-sm);
+  font: 600 16px/20px var(--font-body); cursor: pointer; text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+.cs-btn svg { width: 20px; height: 20px; flex: none; }
+.cs-btn--primary { background: var(--primary); color: var(--on-primary); }
+.cs-btn--primary:hover { background: var(--primary-hover); }
+.cs-btn--accent { background: var(--accent); color: var(--on-accent); }
+.cs-btn--accent:hover { background: var(--accent-hover); }
+.cs-btn--secondary { background: var(--surface); color: var(--primary); border-color: var(--border-strong); }
+.cs-btn--secondary:hover { background: var(--primary-subtle); }
+.cs-btn--ghost { background: transparent; color: var(--primary); }
+.cs-btn--ghost:hover { background: var(--primary-subtle); }
+.cs-btn--danger { background: var(--danger); color: var(--on-danger); }
+.cs-btn--sm { min-height: var(--control-height-sm); padding: 0 var(--space-4); font-size: 14px; }
+.cs-btn[disabled], .cs-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.cs-btn[aria-busy="true"] { cursor: progress; }
+.cs-spinner { width: 16px; height: 16px; border-radius: var(--radius-full); border: 2px solid currentColor; border-right-color: transparent; animation: cs-spin 800ms linear infinite; }
+@keyframes cs-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Text field ---------- */
+.cs-field { display: grid; gap: var(--space-2); max-width: 420px; }
+.cs-field__label { font: 600 14px/20px var(--font-body); color: var(--text); }
+.cs-field__hint { font: 400 14px/20px var(--font-body); color: var(--text-muted); }
+.cs-field__error { font: 600 14px/20px var(--font-body); color: var(--danger); display: flex; gap: var(--space-1); align-items: center; }
+.cs-input, .cs-textarea {
+  min-height: var(--control-height); padding: var(--space-3) var(--space-3);
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  font: 400 16px/20px var(--font-body);
+}
+.cs-input::placeholder, .cs-textarea::placeholder { color: var(--text-muted); }
+.cs-input[aria-invalid="true"] { border-color: var(--danger); border-width: 2px; }
+
+/* ---------- Alert ---------- */
+.cs-alert {
+  display: grid; grid-template-columns: 20px 1fr; gap: var(--space-3);
+  padding: var(--space-4); border-radius: var(--radius-md); color: var(--text);
+}
+.cs-alert svg { width: 20px; height: 20px; margin-top: 2px; }
+.cs-alert__title { font: 600 16px/24px var(--font-body); margin: 0; }
+.cs-alert__body { margin: 0; font-size: 14px; line-height: 20px; }
+.cs-alert--info { background: var(--primary-subtle); } .cs-alert--info svg { color: var(--primary); }
+.cs-alert--success { background: var(--success-subtle); } .cs-alert--success svg { color: var(--success); }
+.cs-alert--warning { background: var(--warning-subtle); } .cs-alert--warning svg { color: var(--warning); }
+.cs-alert--danger { background: var(--danger-subtle); } .cs-alert--danger svg { color: var(--danger); }
+
+/* ---------- Badge ---------- */
+.cs-badge {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  padding: 2px var(--space-2); border-radius: var(--radius-sm);
+  font: 600 12px/16px var(--font-body); letter-spacing: 0.02em;
+}
+.cs-badge svg { width: 12px; height: 12px; }
+.cs-badge--neutral { background: var(--surface-sunken); color: var(--text); }
+.cs-badge--info { background: var(--primary-subtle); color: var(--on-primary-subtle); }
+.cs-badge--success { background: var(--success-subtle); color: var(--success); }
+.cs-badge--warning { background: var(--warning-subtle); color: var(--warning); }
+.cs-badge--danger { background: var(--danger-subtle); color: var(--danger); }
+.cs-badge--ai { background: var(--ai-subtle); color: var(--ai); }
+
+/* ---------- Card ---------- */
+.cs-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: var(--space-5); box-shadow: var(--shadow-1); display: grid; gap: var(--space-3);
+}
+.cs-card__title { font: 500 20px/28px var(--font-display); margin: 0; color: var(--text); }
+.cs-card__meta { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0; }
+.cs-card--interactive { cursor: pointer; transition: border-color var(--duration-fast) var(--ease-out); }
+.cs-card--interactive:hover { border-color: var(--border-strong); }
+
+/* ---------- Crisis support ---------- */
+.cs-crisis {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5);
+  padding: var(--space-4) var(--space-5); border-radius: var(--radius-md);
+  background: var(--accent); color: var(--on-accent);
+}
+.cs-crisis__text { flex: 1 1 260px; margin: 0; font: 400 16px/24px var(--font-body); }
+.cs-crisis__text strong { font-weight: 700; }
+.cs-crisis__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.cs-crisis .cs-btn { background: var(--brand-charcoal); color: #ffffff; }
+.cs-crisis .cs-btn:hover { background: #2f2f30; }
+.cs-crisis .cs-btn:focus-visible { outline-color: var(--brand-charcoal); }
+
+/* ---------- AI disclosure ---------- */
+.cs-ai-label { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--ai); font: 600 12px/16px var(--font-body); letter-spacing: 0.02em; }
+.cs-ai-label svg { width: 14px; height: 14px; }
+.cs-ai-note { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0; }
+
+/* ---------- Chat message ---------- */
+.cs-chat { display: grid; gap: var(--space-4); max-width: var(--measure); }
+.cs-msg { display: grid; gap: var(--space-2); max-width: 85%; }
+.cs-msg__bubble { padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); font: 400 16px/24px var(--font-body); color: var(--text); }
+.cs-msg__bubble p { margin: 0 0 var(--space-2); } .cs-msg__bubble p:last-child { margin: 0; }
+.cs-msg--user { justify-self: end; }
+.cs-msg--user .cs-msg__bubble { background: var(--primary-subtle); border-bottom-right-radius: var(--radius-sm); }
+.cs-msg--assistant .cs-msg__bubble { background: var(--ai-subtle); border-bottom-left-radius: var(--radius-sm); }
+.cs-msg__meta { display: flex; gap: var(--space-3); align-items: center; font-size: 12px; line-height: 16px; color: var(--text-muted); }
+.cs-msg--user .cs-msg__meta { justify-content: flex-end; }
+.cs-sources { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cs-chip {
+  display: inline-flex; align-items: center; gap: var(--space-1); min-height: 28px; padding: 0 var(--space-2);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface);
+  color: var(--ai); font: 600 12px/16px var(--font-body); text-decoration: none;
+}
+.cs-chip:hover { background: var(--ai-subtle); }
+.cs-feedback { display: flex; gap: var(--space-1); }
+.cs-icon-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); cursor: pointer; }
+.cs-icon-btn:hover { background: var(--surface-sunken); color: var(--text); }
+.cs-icon-btn svg { width: 18px; height: 18px; }
+.cs-typing { display: inline-flex; gap: 4px; padding: var(--space-3) var(--space-4); background: var(--ai-subtle); border-radius: var(--radius-lg); }
+.cs-typing span { width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--ai); animation: cs-pulse 1.2s var(--ease-out) infinite; }
+.cs-typing span:nth-child(2) { animation-delay: 150ms; } .cs-typing span:nth-child(3) { animation-delay: 300ms; }
+@keyframes cs-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+/* ---------- Prompt composer ---------- */
+.cs-composer {
+  display: grid; gap: var(--space-2); padding: var(--space-3); max-width: var(--measure);
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+}
+.cs-composer:focus-within { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-width); }
+.cs-composer textarea {
+  border: 0; resize: none; min-height: 48px; background: transparent; color: var(--text);
+  font: 400 16px/24px var(--font-body); padding: var(--space-1) var(--space-2); outline: none;
+}
+.cs-composer textarea::placeholder { color: var(--text-muted); }
+.cs-composer__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.cs-composer__hint { font-size: 12px; line-height: 16px; color: var(--text-muted); padding-left: var(--space-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-spinner, .cs-typing span { animation: none; }
+  .cs-typing span { opacity: 0.7; }
+  .cs-btn, .cs-card--interactive { transition: none; }
+}

@@ -1,0 +1,42 @@
+<!-- @dsCard height=288 -->
+<style>
+  html, body { margin: 0; background: var(--bg); }
+  .cover { position: relative; width: 960px; height: 288px; background: var(--bg); overflow: hidden; }
+  .cover svg { position: absolute; inset: 0; }
+  .teal { fill: var(--brand-teal); }
+  .deep { fill: var(--brand-teal-deep); }
+  .gold { fill: var(--brand-gold); }
+  .sky { fill: var(--brand-sky); }
+  .sage { fill: var(--brand-sage); }
+  .char { fill: var(--brand-charcoal); }
+  .mist { fill: var(--brand-mist); }
+  .ground { fill: var(--bg); }
+  .sq { rx: var(--radius-sm); }
+  .text { position: absolute; left: 48px; bottom: 48px; max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 64px; line-height: 0.95; letter-spacing: -0.02em; color: var(--text); }
+  .tag { margin: 16px 0 0; font-family: var(--font-body); font-size: 14px; line-height: 20px; color: var(--text-muted); }
+</style>
+<div class="cover">
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <!--
+      blocks: brand-teal 192x192 (2 x space-9), brand-gold disc r48, brand-sky 96x96, brand-charcoal 192x96 bleeding right, brand-mist 192x96 relief
+      arrangement: flush modular grid on a 96px (space-9) pitch from x=576 to the right edge, one tall teal mass with satellites
+      pattern: literal motif, the logo's circular "center stone" mark, built as a ground-colored disc with a gold core inside teal plus quarter-circles (sage, teal-deep) from the radius scale
+      steps and radii: space-9 (96px) pitch, space-8 (64px) and space-5 (24px) for discs, radius-sm on square blocks
+    -->
+    <rect class="teal sq" x="576" y="0" width="192" height="192"/>
+    <circle class="ground" cx="672" cy="96" r="48"/>
+    <circle class="gold" cx="672" cy="96" r="24"/>
+    <rect class="sky sq" x="768" y="0" width="96" height="96"/>
+    <path class="sage" d="M768 192 V96 A96 96 0 0 1 864 192 Z"/>
+    <circle class="gold" cx="912" cy="48" r="48"/>
+    <path class="deep" d="M960 96 V192 H864 A96 96 0 0 1 960 96 Z"/>
+    <rect class="mist sq" x="576" y="192" width="192" height="96"/>
+    <path class="teal" d="M576 288 A96 96 0 0 1 672 192 V288 Z"/>
+    <rect class="char" x="768" y="192" width="192" height="96"/>
+  </svg>
+  <div class="text">
+    <h1 class="name">Centerstone</h1>
+    <p class="tag">Design system for Centerstone apps and AI tools. Your mind is what matters.</p>
+  </div>
+</div>

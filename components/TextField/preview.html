@@ -1,0 +1,14 @@
+<!-- @dsCard group="Forms" height=300 subtitle="Label, hint, error" -->
+<style>body{margin:0} .stage{padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start} .col{display:grid;gap:12px;width:100%}</style>
+<div class="stage cs-root">
+<div class="cs-field">
+  <label class="cs-field__label" for="pn">Preferred name</label>
+  <input class="cs-input" id="pn" placeholder="What should we call you?" aria-describedby="pn-h">
+  <span class="cs-field__hint" id="pn-h">We use this in every conversation.</span>
+</div>
+<div class="cs-field">
+  <label class="cs-field__label" for="ph">Phone number</label>
+  <input class="cs-input" id="ph" value="615-555-01" aria-invalid="true" aria-describedby="ph-e">
+  <span class="cs-field__error" id="ph-e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Enter all 10 digits, like 615-555-0199.</span>
+</div>
+</div>
